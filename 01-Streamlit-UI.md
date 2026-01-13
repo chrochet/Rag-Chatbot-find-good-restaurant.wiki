@@ -1,7 +1,8 @@
 ## 01 Streamlit UI
 
 ### 📌 목적
-- 사용자가 **가게명(및 지점명)** 을 입력하면, RAG 기반 리뷰 분석 결과를 **Streamlit 화면에서 즉시 판별·요약 출력**하는 UI
+- 사용자가 **가게명(및 지점명)** 을 입력하면
+RAG 기반 리뷰 분석 결과를 **Streamlit 화면에서 즉시 판별·요약 출력**하는 UI
 
 
 ---
@@ -28,7 +29,7 @@
 ---
 
 
-### ✔️  1. Streamlit 기본 UI 구성
+### ✔️  1. Streamlit UI
 - Streamlit 페이지 메타 정보 설정 (`page_title`, `page_icon`)
 - 서비스 타이틀 및 사용자 안내 문구 출력
 ### 💻 code
@@ -56,7 +57,7 @@ st.markdown("""안녕하세요! 저는 맛집 판별 AI입니다.
 </details>
 
 ---
-### ✔️  2. VectorDB 경로 자동 설정 (환경변수 + 로컬 탐색)
+### ✔️  2. VectorDB 경로 자동 설정 
 
 - .env의 VDB_DIR 환경변수가 있으면 해당 경로를 우선 적용
 
