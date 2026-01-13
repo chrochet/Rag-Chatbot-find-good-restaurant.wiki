@@ -130,7 +130,7 @@ if branch_name.strip():
 </details>
 
 ---
-### ✔️  4. 판별 실행 및 결과 출력 (세션 상태 기반)
+## ✔️  4. 판별 실행 및 결과 출력 (세션 상태 기반)
 
 - 판별 시작 클릭 시 run_rag(final_query) 실행
 
