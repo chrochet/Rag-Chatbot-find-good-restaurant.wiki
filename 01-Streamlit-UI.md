@@ -26,6 +26,7 @@
 
 ### ⚙️ 실행 방법
 streamlit run app_streamlit4.py
+---
 
 ### 💻 code
 
@@ -33,7 +34,7 @@ streamlit run app_streamlit4.py
 <summary>Streamlit 기본 UI 구성</summary>
 <div markdown="1">
 
-
+```
 import streamlit as st
 
 st.set_page_config(
@@ -47,6 +48,6 @@ st.markdown("""안녕하세요! 저는 맛집 판별 AI입니다.
 판별하고자 하는 가게 이름을 입력하고 '판별 시작' 버튼을 눌러주세요.
 """)
 
-
+```
 </div>
 </details>
