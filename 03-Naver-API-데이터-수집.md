@@ -12,17 +12,9 @@
 
 ### 🧩 데이터 수집 흐름
 
-.env에서 네이버 API 인증키(Client ID/Secret) 로드
-
-지역(regions) × 카테고리(categories) 기반으로 검색 쿼리 자동 생성
-
-추가 쿼리(명지대/남가좌동 등) 수동 포함
-
-네이버 블로그 검색 API 호출하여 결과 수집
-
-HTML 태그 제거 후 필요한 필드만 정리
-
-data/naver_blog_bigdata.csv 로 저장
+.env에서 네이버 OpenAPI 인증 정보를 로드
+지역과 카테고리를 조합해 검색 쿼리를 생성하고 추가 키워드를 포함해 네이버 블로그 검색 API를 호출
+ 수집된 결과는 HTML 태그를 제거해 정제한 후 주요 필드만 추출하여 CSV 파일로 저장한다.
 
 ---
 ### ⚙️ 실행 방법
@@ -48,12 +40,7 @@ data/naver_blog_bigdata.csv
 ---
 ### ✔️ 1. API 인증키
 
-
-dotenv를 통해 .env 파일에서 API 키를 로드
-
-이후 API 호출 시 Request Header에 인증키 포함 
-
-
+ .env 파일에서 API 키를 로드
 
 
 <details>
@@ -78,7 +65,7 @@ NAVER_CLIENT_SECRET = os.getenv("NAVER_CLIENT_SECRET")
 
 ### ✔️ 2. 쿼리 자동 생성 + 추가 쿼리
 
-- 지역 목록(regions)과 카테고리 목록(categories)을 조합해 검색 -쿼리 자동 생성
+- 지역 목록(regions)과 카테고리 목록(categories)을 조합해 검색쿼리 자동 생성
 
 - 사용자 요구에 따라 명지대/남가좌동 중심 검색어를 추가로 확장 
 
@@ -144,7 +131,7 @@ def search_naver_blog(query, start=1, display=100):
 
 ---
 
-### ✔️ 4. 페이지네이션 기반 대량 수집 + CSV 저장
+### ✔️ 4. 수집 + CSV 저장
 
 - 각 query에 대해 start=1~1000까지 100단위로 반복 호출 (최대 1000개 수집)
 
