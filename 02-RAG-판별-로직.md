@@ -11,7 +11,7 @@
 1. 사용자 입력(가게명) 받기
 2. **Query Expansion**: 검색어를 3개 확장하여 검색 Recall 향상
 3. ChromaDB에서 **유사도 기반 문서 검색**(Top-K) + threshold 필터링
-4. 중복 문서 제거 후, **가게명(extracted_name) 일치 문서 우선 정렬(Re-ranking)**
+4. 중복 문서 제거 후 **가게명(extracted_name) 일치 문서 우선 정렬(Re-ranking)**
 5. 문서 메타데이터(score)로 평균 점수 계산 + **가중 평점(Weighted Rating)** 계산
 6. 기준 점수 이상이면 맛집/미만이면 비맛집 판정
 7. 검색된 리뷰를 context로 LLM에 전달 → 판별 이유 생성
@@ -19,7 +19,6 @@
 ---
 
 
----
 ## ✔️ 1. 프롬프트 템플릿
 
 * 판별 결과(평균점수/맛집여부)와 검색된 리뷰 요약(context)를 바탕으로
@@ -134,7 +133,7 @@ for query in search_queries:
 
 ## ✔️ 4. Re-ranking (가게명 일치 문서 우선)
 
-* 전처리 단계에서 저장된 `extracted_name` 메타데이터를 활용해
+* 전처리 단계에서 저장된 `extracted_name` 데이터를 활용해
 * 사용자의 입력 가게명이 포함된 문서를 먼저 배치한다.
 
 <details>
@@ -160,8 +159,7 @@ relevant_docs = priority_docs + other_docs
 
 ## ✔️ 5. 가중 평점(Weighted Rating) 계산
 
-* 검색된 문서 수(v)가 적을 때 점수가 과도하게 흔들리지 않도록
-* IMDb 방식과 유사한 **가중 평균 보정**을 적용한다.
+* 검색된 문서 수가 적을 때 점수가 과도하게 흔들리지 않도록 **가중 평균 보정**을 적용한다.
 
 <details>
 <summary>💻 code | Weighted Rating</summary>
