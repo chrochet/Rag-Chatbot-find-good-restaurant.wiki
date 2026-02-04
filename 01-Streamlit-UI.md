@@ -32,7 +32,7 @@ RAG 기반 리뷰 분석 결과를 **Streamlit 화면에서 즉시 판별·요�
 ### ✔️  1. Streamlit UI
 - Streamlit 페이지 메타 정보 설정 (`page_title`, `page_icon`)
 - 서비스 타이틀 및 사용자 안내 문구 출력
-### 💻 code
+
 
 <details>
 <summary>Streamlit 기본 UI 구성</summary>
@@ -130,13 +130,12 @@ if branch_name.strip():
 </details>
 
 ---
-## ✔️  4. 판별 실행 및 결과 출력 (세션 상태 기반)
+## ✔️  4. 판별 실행 및 결과 출력 
 
 - 판별 시작 클릭 시 run_rag(final_query) 실행
 
 - 입력 값이 변경되면 이전 결과 자동 초기화하여 화면 혼동 방지
 
-- 결과 출력 영역을 하단에 고정하여 UI 안정성 확보
 
 ### 💻 code
 <details>
